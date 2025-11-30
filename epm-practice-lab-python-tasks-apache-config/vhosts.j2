@@ -1,0 +1,15 @@
+{% for vhost in vhosts %}
+<VirtualHost *:{{ vhost.port | default('80') }}>
+  ServerName {{ vhost.server_name }}
+  DocumentRoot {{ vhost.document_root }}
+  ServerAdmin {{ vhost.server_admin }}
+  <Directory "{{ vhost.directory }}">
+     AllowOverride {{ vhost.allow_override | default('All') }}
+     Options {{ vhost.options | default('Indexes FollowSymLinks') }}
+     Order {{ vhost.order | default('allow,deny') }}
+     Allow from {{ vhost.allow_from | default('all') }}
+  </Directory>
+</VirtualHost>{% if not loop.last %}
+
+{% endif %}
+{% endfor %}

@@ -1,0 +1,5 @@
+vhosts:
+  - server_name: www.domain.tld
+    document_root: /www/domain
+    server_admin: www-admin@foo.example.com
+    directory: /usr/local/httpd/htdocs
